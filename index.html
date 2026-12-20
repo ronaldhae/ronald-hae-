@@ -10,12 +10,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
- --bg:light-dark(#f6f2ec,#171512);--paper:light-dark(#fffdf9,#211e1a);
+:root{color-scheme:light;
+ --bg:light-dark(#ffffff,#ffffff);--paper:light-dark(#faf6ef,#faf6ef);
  --ink:light-dark(#1f1c18,#f3ede4);--soft:light-dark(#5b544b,#c4baad);
  --gold:light-dark(#9c7a3c,#d4b276);--goldfill:light-dark(#c9a463,#b8914f);
- --deep:light-dark(#2a2621,#0e0d0b);--line:light-dark(#e2d8c8,#3a342c)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+ --deep:light-dark(#efe5d3,#efe5d3);--line:light-dark(#e2d8c8,#3a342c)}
+:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:80px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Montserrat,system-ui,sans-serif;overflow-x:clip}
@@ -50,8 +50,8 @@ section.page{display:none}
 section.page.on{display:block}
 .band{padding:64px 0}
 .band.paper{background:var(--paper)}
-.band.deep{background:var(--deep);color:#f3ede4}
-.band.deep a{color:#d4b276}
+.band.deep{background:var(--deep);color:#1f1c18}
+.band.deep a{color:#9c7a3c}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:44px;align-items:center;padding:44px 0 56px}
 .hero img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:28% 20%;border-radius:4px}
 .hero .lede{font-size:19px;color:var(--soft)}
@@ -111,9 +111,9 @@ details p{margin:10px 0 0;color:var(--soft)}
 .card ul{padding-left:20px;margin:0 0 18px}
 .card li{margin:4px 0}
 
-footer{background:var(--deep);color:#c4baad;padding:36px 0;font-size:14px}
+footer{background:#fffdf9;color:#5b544b;border-top:1px solid #e2d8c8;padding:36px 0;font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
-footer a{color:#f3ede4;text-decoration:none}
+footer a{color:#1f1c18;text-decoration:none}
 @media(prefers-reduced-motion:no-preference){section.page.on{animation:fade .35s ease}}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 </style>
@@ -294,7 +294,7 @@ footer a{color:#f3ede4;text-decoration:none}
   <div class="wrap">
    <h2>Pricing</h2>
    <p>Every wedding is different, so I quote each one based on your date, location and how long you need me. Send me a few details and I'll get back to you with a quote.</p>
-   <div class="row"><a class="btn" style="background:#f3ede4;color:#1f1c18" href="#contact">Request a quote</a></div>
+   <div class="row"><a class="btn" href="#contact">Request a quote</a></div>
   </div>
  </div>
 </section>
