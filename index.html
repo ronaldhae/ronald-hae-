@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ronald Hae — comedian and wedding MC</title>
+<meta name="claude:search" content="A five-page personal website for a Toronto stand-up comedian and wedding MC, with About, Upcoming shows, Album, Wedding MC and Contact pages. Visitors read his bio, see show dates, find his debut album and learn how to book him for a wedding reception. Cream and gold look taken from the album cover, with an elegant serif and a clean sans. A comedian's press-kit and booking site.">
+<meta name="description" content="Ronald Hae is a Toronto-based stand-up comedian, wedding MC and host of The Teacher Hotline podcast. Debut album Just Married out now.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#f6f2ec,#171512);--paper:light-dark(#fffdf9,#211e1a);
+ --ink:light-dark(#1f1c18,#f3ede4);--soft:light-dark(#5b544b,#c4baad);
+ --gold:light-dark(#9c7a3c,#d4b276);--goldfill:light-dark(#c9a463,#b8914f);
+ --deep:light-dark(#2a2621,#0e0d0b);--line:light-dark(#e2d8c8,#3a342c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Montserrat,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:600;line-height:1.08;margin:0 0 .4em}
+h1{font-size:clamp(38px,6vw,56px)}h2{font-size:clamp(30px,4.4vw,44px)}h3{font-size:22px}
+p{margin:0 0 1em;max-width:66ch}
+a{color:var(--gold)}
+img{display:block;max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+
+/* header */
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:16px;min-height:64px;flex-wrap:wrap}
+.brand{font:700 22px "Playfair Display",serif;color:var(--ink);text-decoration:none;margin-right:auto}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;padding:10px 12px;border-radius:999px}
+nav a:hover{background:var(--paper)}
+nav a[aria-current=page]{background:var(--ink);color:var(--bg)}
+@media(max-width:700px){header .wrap{padding-block:8px}nav{width:100%;margin-inline:-8px}}
+
+/* buttons, placeholders */
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;border:0;font-size:15px}
+.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn:focus-visible,nav a:focus-visible{outline:3px solid var(--goldfill);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.todo{display:inline-block;border:1.5px dashed var(--goldfill);color:var(--gold);background:color-mix(in srgb,var(--goldfill) 10%,transparent);border-radius:8px;padding:2px 10px;font-size:14px;font-weight:500}
+.todo::before{content:"To fill in: ";font-weight:600}
+.kicker{color:var(--gold);font-weight:600;font-size:15px;margin-bottom:10px}
+
+/* sections */
+section.page{display:none}
+section.page.on{display:block}
+.band{padding:64px 0}
+.band.paper{background:var(--paper)}
+.band.deep{background:var(--deep);color:#f3ede4}
+.band.deep a{color:#d4b276}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:44px;align-items:center;padding:44px 0 56px}
+.hero img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:28% 20%;border-radius:4px}
+.hero .lede{font-size:19px;color:var(--soft)}
+.hero img.head{object-position:50% 18%}
+.pod{display:grid;grid-template-columns:140px minmax(0,1fr);gap:20px;align-items:start}
+.pod img{width:140px;aspect-ratio:1;border-radius:4px}
+@media(max-width:480px){.pod{grid-template-columns:96px minmax(0,1fr)}.pod img{width:96px}}
+.stage{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px;margin:28px 0 8px}
+.stage img{width:100%;height:100%;aspect-ratio:3/2;object-fit:cover;border-radius:4px}
+.stage img.tall{grid-column:2;grid-row:1/3;aspect-ratio:auto;object-position:60% 30%}
+@media(max-width:700px){.stage{grid-template-columns:1fr}.stage img.tall{grid-column:auto;grid-row:auto;aspect-ratio:4/5}}
+.tracks{columns:2;column-gap:28px;padding-left:22px;margin:0 0 10px}.tracks li{break-inside:avoid;padding:3px 0}
+@media(max-width:420px){.tracks{columns:1}}
+.mcphoto{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;border-radius:4px}
+.creds{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:28px}
+.creds div{background:var(--bg);padding:16px 18px}
+.creds b{display:block;font:600 19px "Playfair Display",serif}
+.creds span{font-size:14px;color:var(--soft)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:40px}
+@media(max-width:820px){.hero{grid-template-columns:1fr;gap:28px;padding-top:24px}.hero img{aspect-ratio:1/1;max-height:440px}}
+
+/* shows */
+.show{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:24px;align-items:center;padding:26px 0;border-bottom:1px solid var(--line)}
+.show:first-of-type{border-top:1px solid var(--line)}
+.date{font-family:"Playfair Display",serif;line-height:1}
+.date .m{display:block;color:var(--gold);font:600 15px Montserrat,sans-serif;margin-bottom:6px}
+.date .d{font-size:40px;font-weight:700}
+.show h3{margin-bottom:4px}
+.show p{margin:0;color:var(--soft);font-size:15px}
+@media(max-width:640px){.show{grid-template-columns:84px minmax(0,1fr);gap:14px}.show .act{grid-column:1/-1}}
+
+/* album */
+.album{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.album img{width:100%;aspect-ratio:1;object-fit:cover;box-shadow:0 24px 60px -24px rgba(0,0,0,.45)}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:22px 0;font-size:15px}
+.facts dt{color:var(--soft)}.facts dd{margin:0;font-weight:500}
+@media(max-width:820px){.album{grid-template-columns:1fr;gap:28px}}
+
+/* wedding */
+.steps{list-style:none;padding:0;margin:24px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:20px}
+.steps li{background:var(--paper);border:1px solid var(--line);padding:22px;border-radius:4px}
+.steps b{display:block;font:600 19px "Playfair Display",serif;margin-bottom:6px}
+.night{margin-top:28px;border-left:2px solid var(--goldfill)}
+.night div{display:grid;grid-template-columns:72px 1fr;gap:12px;padding:8px 0 8px 18px;font-size:15px}
+.night span{color:var(--gold);font-weight:600}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font-weight:600;font-size:17px;min-height:28px}
+details p{margin:10px 0 0;color:var(--soft)}
+.reviews{columns:2 340px;column-gap:20px;margin-top:20px}
+.review{break-inside:avoid;margin:0 0 20px;background:var(--paper);border:1px solid var(--line);padding:24px;border-radius:4px}
+.review .rt{font:600 21px/1.2 "Playfair Display",serif;margin-bottom:10px}
+.review blockquote{margin:0;color:var(--ink)}
+.review .who{margin:14px 0 0;font-size:14px;color:var(--soft)}
+
+/* contact */
+.card{background:var(--paper);border:1px solid var(--line);padding:28px;border-radius:4px}
+.card ul{padding-left:20px;margin:0 0 18px}
+.card li{margin:4px 0}
+
+footer{background:var(--deep);color:#c4baad;padding:36px 0;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+footer a{color:#f3ede4;text-decoration:none}
+@media(prefers-reduced-motion:no-preference){section.page.on{animation:fade .35s ease}}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="wrap">
+  <a class="brand" href="#about">Ronald Hae</a>
+  <nav id="nav" aria-label="Main">
+   <a href="#about">About</a>
+   <a href="#shows">Shows</a>
+   <a href="#album">Album</a>
+   <a href="#wedding-mc">Wedding MC</a>
+   <a href="#contact">Contact</a>
+  </nav>
+ </div>
+</header>
+
+<main>
+
+<!-- ABOUT -->
+<section class="page" id="about">
+ <div class="wrap hero">
+  <img class="head" src="img/headshot.jpg" alt="Ronald Hae laughing, leaning against a wooden wall">
+  <div>
+   <div class="kicker">Comedian · Wedding MC · Podcast host</div>
+   <h1>Hi, I'm Ronald Hae.</h1>
+   <p class="lede">A Toronto-based stand-up comedian whose act is built on Asian culture, life as a high school teacher, and family.</p>
+   <p>I started my comedy training at The Second City in Toronto back in 2016. Since then I've performed at Just for Laughs Toronto, been featured on CBC's Laugh Out Loud, and been heard on SiriusXM. You can catch me at Yuk Yuk's clubs across Ontario.</p>
+   <p>In October 2026 I released my debut stand-up album, <i>Just Married</i>, on ComedyBar Max, along with a stand-up special on YouTube through the ComedyBar Max channel. I've done all of this on top of my day job: I've taught high school business and accounting since 2012.</p>
+   <div class="row">
+    <a class="btn" href="#shows">See upcoming shows</a>
+    <a class="btn alt" href="#wedding-mc">Book me for your wedding</a>
+   </div>
+  </div>
+ </div>
+ <div class="wrap">
+  <div class="creds">
+   <div><b>10 years</b><span>on stage</span></div>
+   <div><b>Just for Laughs</b><span>Toronto</span></div>
+   <div><b>CBC</b><span>Laugh Out Loud</span></div>
+   <div><b>SiriusXM</b><span>Comedy radio</span></div>
+   <div><b>Yuk Yuk's</b><span>Clubs across Ontario</span></div>
+  </div>
+ </div>
+ <div class="band paper" style="margin-top:56px">
+  <div class="wrap two">
+   <div>
+    <h2>Watch the special</h2>
+    <p><i>Just Married</i>, my stand-up special, is on YouTube through ComedyBar Max. A teacher, a new husband and a lot of badminton jokes.</p>
+    <div class="row"><a class="btn" href="https://youtu.be/KZ6bybLcJRc">Watch on YouTube</a></div>
+   </div>
+   <div>
+    <h2>The Teacher Hotline</h2>
+    <div class="pod">
+     <img src="img/teacher-hotline.jpg" alt="The Teacher Hotline podcast cover, hosted by Ronald Hae">
+     <div>
+      <p>I host <i>The Teacher Hotline</i>, a podcast where I talk with teachers about their stories and the real work of the classroom. It was ranked the #6 educational podcast for teachers in Canada.</p>
+      <div class="row"><a class="btn" href="https://podcasts.apple.com/ca/podcast/the-teacher-hotline/id1560878917">Listen on Apple Podcasts</a><a class="btn alt" href="https://open.spotify.com/show/25aLzUnHdkuwaaz26Nar9K">Listen on Spotify</a></div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="band">
+  <div class="wrap">
+   <h2>Follow along</h2>
+   <p>New dates and clips go up on Instagram first: @ronaldhaehaehae.</p>
+   <div class="row"><a class="btn" href="https://www.instagram.com/ronaldhaehaehae/">Follow @ronaldhaehaehae</a></div>
+  </div>
+ </div>
+</section>
+
+<!-- SHOWS -->
+<section class="page" id="shows">
+ <div class="band">
+  <div class="wrap">
+   <div class="kicker">Upcoming shows</div>
+   <h1>Come see it live</h1>
+   <p class="lede" style="font-size:18px;color:var(--soft)">I'm back on the road in 2027. Here's where to find me.</p>
+   <div class="stage">
+    <img src="img/stage-jfl.jpg" alt="Ronald Hae performing at Yuk Yuk's in front of a Just for Laughs Toronto banner">
+    <img class="tall" src="img/stage-cbc.jpg" alt="Ronald Hae performing on stage under a projected CBC logo">
+    <img src="img/stage-crowd.jpg" alt="Ronald Hae on stage at Yuk Yuk's with the audience laughing">
+   </div>
+   <div style="margin-top:32px" id="showlist"></div>
+   <p style="margin-top:28px;font-size:14px;color:var(--soft)">Booking a club, corporate night or fundraiser? <a href="#contact">Get in touch</a>.</p>
+  </div>
+ </div>
+</section>
+
+<!-- ALBUM -->
+<section class="page" id="album">
+ <div class="band">
+  <div class="wrap album">
+   <img src="img/just-married.jpg" alt="Just Married album cover: Ronald Hae in a bow tie and suspenders, laughing">
+   <div>
+    <div class="kicker">Debut stand-up album</div>
+    <h1>Just Married</h1>
+    <p><i>Just Married</i> is my first stand-up album: jokes about marriage, the classroom, family and Asian culture, from a guy who teaches accounting by day.</p>
+    <dl class="facts">
+     <dt>Released</dt><dd>October 16, 2026</dd>
+     <dt>Label</dt><dd>ComedyBar Max</dd>
+     <dt>Tracks</dt><dd>10</dd>
+     <dt>On the radio</dt><dd>SiriusXM, channel 139</dd>
+     <dt>Also on</dt><dd>YouTube, as a stand-up special</dd>
+    </dl>
+    <div class="row">
+     <a class="btn" href="https://open.spotify.com/album/67f4HRax9vDFLrAQFNxg2X">Listen on Spotify</a>
+     <a class="btn alt" href="https://music.apple.com/ca/album/just-married/6818289029">Listen on Apple Music</a>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="band paper">
+  <div class="wrap two">
+   <div>
+    <h2>About the album</h2>
+    <p><i>Just Married</i> is my debut stand-up album, recorded live and released on ComedyBar Max on October 16, 2026. Across ten tracks I talk about teaching high school accounting, getting married, wedding vows, love languages, New Orleans and, yes, a sweater. You can also hear it on SiriusXM, channel 139.</p>
+   </div>
+   <div>
+    <h2>Track list</h2>
+    <ol class="tracks">
+     <li>Accounting Teacher</li><li>High School Graduation</li><li>New Orleans</li><li>Just Married</li><li>Divorce &amp; Wedding Vows</li><li>Kidney Transplant Doctor</li><li>Paid Actors</li><li>Love Language</li><li>Talk Show</li><li>Sweater</li>
+    </ol>
+    <p style="font-size:13px;color:var(--soft)">Explicit language.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- WEDDING MC -->
+<section class="page" id="wedding-mc">
+ <div class="band">
+  <div class="wrap two" style="align-items:center">
+   <div>
+    <div class="kicker">Wedding MC services</div>
+    <h1>Your reception, run smoothly and full of laughs</h1>
+    <p>I've been emceeing weddings since 2018. I'm a professional comedian, so the room will laugh. I'm also a teacher, so everyone will be where they need to be, on time.</p>
+    <p>And I got married myself in March 2025, so I know exactly what goes into a great reception, and how much it matters that the night feels like <i>yours</i>.</p>
+    <div class="row"><a class="btn" href="#contact">Ask about your date</a></div>
+   </div>
+   <img class="mcphoto" src="img/wedding-mc.jpg" alt="Ronald Hae holding a microphone and reading from notes at a wedding reception, in black and white">
+  </div>
+ </div>
+ <div class="band paper">
+  <div class="wrap two">
+   <div>
+    <h2>A night with me as your MC</h2>
+    <div class="night" id="night"></div>
+    <p style="font-size:13px;color:var(--soft);margin-top:10px">A sample timeline. Every wedding is planned around yours.</p>
+   </div>
+   <div>
+    <h2>What's included</h2>
+    <ul class="steps" id="included" style="grid-template-columns:1fr"></ul>
+   </div>
+  </div>
+ </div>
+ <div class="band">
+  <div class="wrap">
+   <h2>Kind words from couples</h2>
+   <div class="reviews">
+    <figure class="review"><figcaption class="rt">You won’t find a better Emcee than Ron!</figcaption><blockquote>We had Ron Emcee our wedding and he was everything we could’ve asked for and more! He was the perfect balance of comedy and thoughtfulness that a wedding requires. He commanded the room and seemingly had the perfect response to everything planned and unplanned. We received many outstanding comments from our guests about our Emcee, and we couldn’t recommend him more!</blockquote><p class="who">A wedding couple</p></figure>
+    <figure class="review"><figcaption class="rt">Simply the BEST</figcaption><blockquote>We had the pleasure of having Ronald as the MC at our wedding reception, and he was absolutely fantastic! From start to finish, he kept the energy high and the atmosphere lively. His wit and sharp humor had everyone laughing, and he managed to keep the evening flowing seamlessly. Whether he was delivering heartfelt moments or keeping the party going, he was always on point. Ronald truly made our special day even more memorable, and we would highly recommend him for any event. He is a true professional and a master entertainer!</blockquote><p class="who">A wedding couple</p></figure>
+    <figure class="review"><figcaption class="rt">Great Wedding MC!</figcaption><blockquote>Ron was an amazing wedding MC! He kept the flow of the night and was adapt to the crowd and made all the difference for our reception!</blockquote><p class="who">A wedding couple</p></figure>
+    <figure class="review"><figcaption class="rt">Professional and funny!</figcaption><blockquote>Ron was the emcee at our wedding and did a fantastic job! He was very funny and also provided a very heartfelt speech. I would highly recommend him!</blockquote><p class="who">A wedding couple, August 2024</p></figure>
+   </div>
+  </div>
+ </div>
+ <div class="band paper">
+  <div class="wrap" style="max-width:820px">
+   <h2>Questions couples ask</h2>
+   <div id="faq"></div>
+  </div>
+ </div>
+ <div class="band deep">
+  <div class="wrap">
+   <h2>Pricing</h2>
+   <p>Every wedding is different, so I quote each one based on your date, location and how long you need me. Send me a few details and I'll get back to you with a quote.</p>
+   <div class="row"><a class="btn" style="background:#f3ede4;color:#1f1c18" href="#contact">Request a quote</a></div>
+  </div>
+ </div>
+</section>
+
+<!-- CONTACT -->
+<section class="page" id="contact">
+ <div class="band">
+  <div class="wrap two">
+   <div>
+    <div class="kicker">Contact</div>
+    <h1>Let's talk</h1>
+    <p>Booking a wedding, a club night, a corporate event or a fundraiser? Send me an email and I'll get back to you.</p>
+    <p style="font-size:20px;font-weight:600;margin-top:20px;overflow-wrap:anywhere">ronaldhae@gmail.com</p>
+    <div class="row"><a class="btn" href="mailto:ronaldhae@gmail.com?subject=Booking%20inquiry">Email me</a></div>
+    <h3 style="margin-top:36px">Elsewhere</h3>
+    <p>Instagram: <a href="https://www.instagram.com/ronaldhaehaehae/">@ronaldhaehaehae</a><br>Podcast: <a href="https://podcasts.apple.com/ca/podcast/the-teacher-hotline/id1560878917">The Teacher Hotline</a></p>
+   </div>
+   <div class="card">
+    <h3>To get a quick quote, include</h3>
+    <ul>
+     <li>The type of event (wedding reception, show, corporate, fundraiser)</li>
+     <li>Your date and start time</li>
+     <li>The venue and city</li>
+     <li>Roughly how many guests</li>
+     <li>For weddings: your names, and anything you'd love me to know about you two</li>
+    </ul>
+    <p style="font-size:14px;color:var(--soft);margin:0">This site doesn't collect or store anything you type. Your message goes straight from your email to mine.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+</main>
+
+<footer>
+ <div class="wrap">
+  <span>© 2026 Ronald Hae</span>
+  <span><a href="#about">About</a> · <a href="#shows">Shows</a> · <a href="#album">Album</a> · <a href="#wedding-mc">Wedding MC</a> · <a href="#contact">Contact</a></span>
+ </div>
+</footer>
+
+<script>
+{
+ // Upcoming shows: edit this list to add or remove dates. Past dates hide themselves.
+ const shows = [
+  {m:'Jan', d:'8–9', end:'2027-01-09', title:"Yuk Yuk's Niagara Falls", where:'6455 Fallsview Blvd, Niagara Falls, ON', when:'Fri 8:45 PM · Sat 8:00 PM and 10:30 PM', tickets:'https://www.yukyuks.com/niagarafalls'},
+  {m:'Jan', d:'30', end:'2027-01-30', title:'Grand Bend, ON', where:"Booked through Yuk Yuk's", when:'Showtime to come', tickets:''},
+  {m:'Feb', d:'6', end:'2027-02-06', title:'Loud Asians at Comedy Bar Danforth', where:'2800 Danforth Ave, Toronto, ON', when:'Sat 5:00 PM', tickets:'https://comedybar.ca/shows/loud-asians'}
+ ];
+ const night = [
+  ['Before','A planning call to learn your story, your families and your must-haves'],
+  ['6:45','Welcome and housekeeping, so guests know where everything is'],
+  ['6:50','Bridal party entrance and your grand entrance'],
+  ['7:00','A personal toast, then speeches introduced one by one'],
+  ['8:30','Dessert, a crowd game and time for sunset photos'],
+  ['9:15','Thank-yous, last announcements and the dance floor opens']
+ ];
+ const included = [
+  ['A run-of-show','I build the night\'s timeline with you and keep everyone on it.'],
+  ['Working with your vendors','I line up with your venue, DJ and photographer so cues land.'],
+  ['Introductions that feel personal','Each speaker gets a warm, funny intro, not a name read off a card.'],
+  ['Comedy that fits your crowd','A professional comedian keeps the energy up between the big moments.']
+ ];
+ const faq = [
+  ['Do you MC ceremonies too?','My focus is the reception: entrances, speeches, games and announcements. Ask me if you need something else.'],
+  ['Can you do a comedy set at our wedding?','Yes. Couples often book me as both MC and entertainment. Mention it when you ask for a quote.']
+ ];
+ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const d = new Date(), today = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+ const up = shows.filter(s => s.end >= today);
+ document.getElementById('showlist').innerHTML = up.length ? up.map(s => `
+  <div class="show">
+   <div class="date"><span class="m">${esc(s.m)} 2027</span><span class="d">${esc(s.d)}</span></div>
+   <div><h3>${esc(s.title)}</h3><p>${esc(s.where)}</p><p>${esc(s.when)}</p></div>
+   <div class="act">${s.tickets ? `<a class="btn" href="${esc(s.tickets)}">Tickets</a>` : ''}</div>
+  </div>`).join('') : '<p>New dates coming soon. Follow @ronaldhaehaehae on Instagram to hear first.</p>';
+ document.getElementById('night').innerHTML = night.map(([t,x]) => `<div><span>${esc(t)}</span>${esc(x)}</div>`).join('');
+ document.getElementById('included').innerHTML = included.map(([b,x]) => `<li><b>${esc(b)}</b>${esc(x)}</li>`).join('');
+ document.getElementById('faq').innerHTML = faq.map(([q,a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
+
+ const pages = ['about','shows','album','wedding-mc','contact'];
+ const show = () => {
+  const id = pages.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'about';
+  for (const p of pages) document.getElementById(p).classList.toggle('on', p === id);
+  for (const a of document.querySelectorAll('#nav a')) {
+   if (a.getAttribute('href') === '#'+id) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
+  }
+  window.scrollTo(0,0);
+ };
+ addEventListener('hashchange', show);
+ show();
+}
+</script>
+</body>
+</html>
